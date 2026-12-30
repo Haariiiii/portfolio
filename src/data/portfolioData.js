@@ -67,18 +67,20 @@ export const projectsData = [
     id: "pothole-lane-detection",
     title: "Road Pothole Detection & Smart Lane Analysis",
     category: "Computer Vision",
+    date: "April 2026",
     featured: true,
     tagline: "Vision-based intelligent road safety assistant combining real-time pothole detection with lane departure warning.",
-    description: "An advanced computer vision system that integrates real-time YOLO11s object detection for road hazard monitoring alongside custom lane analysis (bird's-eye perspective transformation, HLS thresholding, sliding-window polynomial fitting). Delivered through a Flask backend with Server-Sent Events (SSE) live streaming to a responsive web dashboard.",
-    technologies: ["Python", "YOLO11", "OpenCV", "Flask", "PyTorch", "Computer Vision"],
+    description: "An AI-based road safety system trained on a combined dataset of 8,007 images using YOLO11s for pothole detection alongside custom OpenCV lane analysis (bird's-eye perspective transformation, HLS thresholding, sliding-window polynomial fitting). Delivered through a Flask backend with Server-Sent Events (SSE) live streaming to a responsive web dashboard.",
+    technologies: ["Python", "YOLO11", "PyTorch", "OpenCV", "Flask", "Computer Vision"],
     highlights: [
-      "Real-time YOLO11s pothole detection with custom dataset training",
-      "Lane detection using bird's-eye perspective transformation, HLS color thresholding, and sliding-window techniques",
-      "Real-time video processing pipeline designed for dashcam & smartphone video feeds",
-      "Flask backend serving SSE streaming directly to an interactive web dashboard UI",
-      "In-depth metric evaluations showcasing GPU inference speed and precision"
+      "Trained YOLO11s pothole detection model on a combined dataset of 8,007 images achieving 88.10% mAP@0.50 and 82.94% F1-score",
+      "Implemented image preprocessing, data augmentation, confidence filtering, and false-positive rejection",
+      "Lane detection and departure analysis using bird's-eye perspective transformation, HLS color thresholding, and sliding-window fitting",
+      "Real-time video processing pipeline designed for dashcam & smartphone camera feeds",
+      "Flask backend serving SSE streaming directly to an interactive web dashboard UI"
     ],
     results: [
+      { label: "Dataset Size", value: "8,007 Images" },
       { label: "Precision", value: "84.22%" },
       { label: "Recall", value: "81.70%" },
       { label: "F1 Score", value: "82.94%" },
@@ -87,8 +89,70 @@ export const projectsData = [
       { label: "Inference Time", value: "43.67 ms" },
       { label: "Frame Rate", value: "~22.9 FPS (GPU)" }
     ],
-    githubUrl: "https://github.com/harigovindp/pothole-lane-detection",
-    liveUrl: "https://pothole-lane-detection.vercel.app"
+    spotlightMetrics: [
+      { label: "Precision", value: "84.22%", accent: false },
+      { label: "Recall", value: "81.70%", accent: false },
+      { label: "mAP@0.50", value: "88.10%", accent: false },
+      { label: "Inference", value: "~22.9 FPS", accent: true }
+    ],
+    architecturePanel: {
+      title: "YOLO11 Detection Engine",
+      status: "22.9 FPS",
+      rows: [
+        { label: "Object Model:", value: "YOLO11s (8,007 imgs)" },
+        { label: "Lane Detection:", value: "HLS + Bird's-Eye" },
+        { label: "Streaming:", value: "Flask SSE Endpoint" }
+      ],
+      footerLeft: "F1 Score: 82.94%",
+      footerRight: "mAP@0.50: 88.10%"
+    },
+    githubUrl: "https://github.com/Haariiiii/Road-Pothole-Detection-And-Smart-Lane-Analysis",
+    liveUrl: "https://road-pothole-detection-and-smart-la.vercel.app"
+  },
+  {
+    id: "govconnect-ai",
+    title: "GovConnect AI – RAG-Based Government Scheme Discovery",
+    category: "Generative AI & RAG",
+    date: "Nov 2026",
+    featured: true,
+    isNew: true,
+    tagline: "AI-powered RAG assistant helping users discover Central and Kerala Government schemes through natural-language queries.",
+    description: "An intelligent Retrieval-Augmented Generation (RAG) application built with Streamlit that enables citizens to discover and understand Central and Kerala Government schemes in plain language. Combines PyMuPDF text extraction, document chunking, and TF-IDF cosine-similarity retrieval with Google Gemini API generation to deliver grounded answers on benefits, eligibility criteria, required documents, and application procedures with source references.",
+    technologies: ["Python", "Streamlit", "Google Gemini API", "Scikit-learn", "PyMuPDF", "RAG"],
+    highlights: [
+      "Built an end-to-end RAG application for discovering Central and Kerala Government schemes via natural-language queries",
+      "Implemented PDF text extraction (PyMuPDF), data preprocessing, and document chunking across 599+ scheme records (9,771 chunks)",
+      "Engineered TF-IDF vectorization (unigrams & bigrams, sublinear TF) with cosine similarity retrieval to surface relevant context",
+      "Integrated Google Gemini API to generate grounded, context-aware answers with source references and official links",
+      "Covers scheme benefits, eligibility criteria, required documents, and step-by-step application procedures in a Streamlit UI"
+    ],
+    results: [
+      { label: "Indexed Chunks", value: "9,771" },
+      { label: "Scheme Records", value: "599+" },
+      { label: "Retrieval", value: "TF-IDF + Cosine" },
+      { label: "LLM Engine", value: "Google Gemini API" },
+      { label: "PDF Extraction", value: "PyMuPDF" },
+      { label: "Frontend", value: "Streamlit App" }
+    ],
+    spotlightMetrics: [
+      { label: "Chunks", value: "9,771", accent: false },
+      { label: "Schemes", value: "599+", accent: false },
+      { label: "Retrieval", value: "TF-IDF", accent: false },
+      { label: "LLM", value: "Gemini API", accent: true }
+    ],
+    architecturePanel: {
+      title: "RAG Retrieval Pipeline",
+      status: "599+ Schemes",
+      rows: [
+        { label: "Ingestion:", value: "PyMuPDF + Chunking" },
+        { label: "Retrieval:", value: "TF-IDF + Cosine Sim." },
+        { label: "Generation:", value: "Google Gemini API" }
+      ],
+      footerLeft: "Chunks: 9,771",
+      footerRight: "Grounded w/ Citations"
+    },
+    githubUrl: "https://github.com/Haariiiii/GovConnect-AI",
+    liveUrl: null
   },
   {
     id: "bank-loan-project",

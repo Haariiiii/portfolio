@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ExternalLink, Activity, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 
@@ -17,8 +18,8 @@ export default function ProjectModal({ project, onClose }) {
 
   if (!project) return null;
 
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+  return createPortal(
+    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
       <div className="absolute inset-0" onClick={onClose}></div>
 
       <div className="relative w-full max-w-3xl bg-white border border-slate-200 rounded-3xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col z-10">
@@ -31,7 +32,7 @@ export default function ProjectModal({ project, onClose }) {
             </span>
             {project.featured && (
               <span className="px-3 py-1 rounded-full text-xs font-mono bg-slate-900 text-white font-bold">
-                Flagship Project
+                Primary Project
               </span>
             )}
           </div>
@@ -152,6 +153,7 @@ export default function ProjectModal({ project, onClose }) {
         </div>
 
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

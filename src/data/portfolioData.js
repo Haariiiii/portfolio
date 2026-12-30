@@ -117,20 +117,20 @@ export const projectsData = [
     featured: true,
     isNew: true,
     tagline: "AI-powered RAG assistant helping users discover Central and Kerala Government schemes through natural-language queries.",
-    description: "An intelligent Retrieval-Augmented Generation (RAG) application built with Streamlit that enables citizens to discover and understand Central and Kerala Government schemes in plain language. Combines PyMuPDF text extraction, document chunking, and TF-IDF cosine-similarity retrieval with Google Gemini API generation to deliver grounded answers on benefits, eligibility criteria, required documents, and application procedures with source references.",
-    technologies: ["Python", "Streamlit", "Google Gemini API", "Scikit-learn", "PyMuPDF", "RAG"],
+    description: "An intelligent Retrieval-Augmented Generation (RAG) application built with Streamlit that enables citizens to discover and understand Central and Kerala Government schemes in plain language. Combines PyMuPDF text extraction, document chunking, and TF-IDF cosine-similarity retrieval with Groq API generation to deliver grounded answers on benefits, eligibility criteria, required documents, and application procedures with source references.",
+    technologies: ["Python", "Streamlit", "Groq API", "Scikit-learn", "PyMuPDF", "RAG"],
     highlights: [
       "Built an end-to-end RAG application for discovering Central and Kerala Government schemes via natural-language queries",
       "Implemented PDF text extraction (PyMuPDF), data preprocessing, and document chunking across 599+ scheme records (9,771 chunks)",
       "Engineered TF-IDF vectorization (unigrams & bigrams, sublinear TF) with cosine similarity retrieval to surface relevant context",
-      "Integrated Google Gemini API to generate grounded, context-aware answers with source references and official links",
+      "Integrated Groq API to generate grounded, context-aware answers with source references and official links",
       "Covers scheme benefits, eligibility criteria, required documents, and step-by-step application procedures in a Streamlit UI"
     ],
     results: [
       { label: "Indexed Chunks", value: "9,771" },
       { label: "Scheme Records", value: "599+" },
       { label: "Retrieval", value: "TF-IDF + Cosine" },
-      { label: "LLM Engine", value: "Google Gemini API" },
+      { label: "LLM Engine", value: "Groq API" },
       { label: "PDF Extraction", value: "PyMuPDF" },
       { label: "Frontend", value: "Streamlit App" }
     ],
@@ -138,7 +138,7 @@ export const projectsData = [
       { label: "Chunks", value: "9,771", accent: false },
       { label: "Schemes", value: "599+", accent: false },
       { label: "Retrieval", value: "TF-IDF", accent: false },
-      { label: "LLM", value: "Gemini API", accent: true }
+      { label: "LLM", value: "Groq API", accent: true }
     ],
     architecturePanel: {
       title: "RAG Retrieval Pipeline",
@@ -146,7 +146,7 @@ export const projectsData = [
       rows: [
         { label: "Ingestion:", value: "PyMuPDF + Chunking" },
         { label: "Retrieval:", value: "TF-IDF + Cosine Sim." },
-        { label: "Generation:", value: "Google Gemini API" }
+        { label: "Generation:", value: "Groq API" }
       ],
       footerLeft: "Chunks: 9,771",
       footerRight: "Grounded w/ Citations"

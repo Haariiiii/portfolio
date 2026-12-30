@@ -11,7 +11,6 @@ export default function Navbar({ activeSection }) {
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
-    { id: 'experience', label: 'Experience' },
     { id: 'education', label: 'Education' },
     { id: 'contact', label: 'Contact' }
   ];
@@ -74,10 +73,10 @@ export default function Navbar({ activeSection }) {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all border ${
                   isActive
-                    ? 'bg-white text-slate-900 shadow-sm border border-slate-200/60'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white text-slate-900 shadow-sm border-slate-200/60'
+                    : 'text-slate-600 hover:text-slate-900 border-transparent'
                 }`}
               >
                 {item.label}

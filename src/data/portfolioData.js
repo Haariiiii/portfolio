@@ -5,8 +5,8 @@ export const personalInfo = {
   name: "Harigovind P",
   title: "Data Science & Machine Learning",
   headline: "Computer Science & Engineering Graduate",
-  bio: "Computer Science & Engineering graduate focused on turning data into intelligent solutions using Machine Learning, AI and modern software technologies.",
-  location: "Kasargod, Kerala, India",
+  bio: "Computer Science & Engineering graduate building practical AI/ML systems across Computer Vision (YOLO11), RAG/Generative AI, and data analytics.",
+  location: "Kasaragod, Kerala, India",
   email: "harigovindp004@gmail.com",
   social: {
     github: "https://github.com/Haariiiii",
@@ -18,47 +18,21 @@ export const personalInfo = {
   formspreeEndpoint: "https://formsubmit.co/ajax/harigovindp004@gmail.com" // Direct email delivery to harigovindp004@gmail.com
 };
 
-export const aboutData = {
-  introduction: `I am a Computer Science & Engineering graduate from Kerala with a deep passion for Data Science, Machine Learning, and Artificial Intelligence. My focus lies in designing end-to-end data-driven systems—from raw data extraction and exploratory analysis to training advanced deep learning models and deploying real-time applications.`,
-  points: [
-    {
-      title: "Strong CSE Foundation",
-      description: "Solid grounding in computer science principles, algorithms, data structures, and database management."
-    },
-    {
-      title: "Data Science & Analytics",
-      description: "Proficient in Python-based data manipulation, statistical EDA, feature engineering, and predictive modeling."
-    },
-    {
-      title: "Computer Vision & ML",
-      description: "Experience building object detection pipelines (YOLO11), custom vision algorithms, and PyTorch deep learning models."
-    },
-    {
-      title: "Web Development & Deployment",
-      description: "Capable of integrating machine learning models with Flask/Django backends and responsive web frontends."
-    },
-    {
-      title: "Practical Problem Solving",
-      description: "Dedicated to transforming complex real-world challenges into reliable, production-ready technical solutions."
-    }
-  ]
-};
-
 export const skillCategories = [
   {
-    name: "Programming",
+    name: "Programming & Tools",
     icon: "Code2",
-    skills: ["Python", "C", "SQL"]
+    skills: ["Python", "C", "SQL", "Git", "GitHub", "Linux"]
   },
   {
-    name: "Data Science",
+    name: "Data Science & BI",
     icon: "BarChart3",
-    skills: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn", "Power BI"]
+    skills: ["NumPy", "Pandas", "Matplotlib", "Seaborn", "Scikit-learn", "SMOTE", "Power BI"]
   },
   {
-    name: "Machine Learning & AI",
+    name: "ML, Vision & Gen AI",
     icon: "BrainCircuit",
-    skills: ["Machine Learning", "Deep Learning", "Computer Vision", "Generative AI", "PyTorch", "TensorFlow", "YOLO11"]
+    skills: ["PyTorch", "TensorFlow", "YOLO11", "OpenCV", "RAG", "NLP", "Groq API", "Streamlit", "PyMuPDF"]
   }
 ];
 
@@ -226,22 +200,26 @@ export const projectsData = [
 
 export const educationData = [
   {
-    degree: "Data Science & Generative AI",
-    institution: "Entri Elevate",
-    location: "Kerala, India",
-    period: "2025 – Present",
-    status: "Pursuing / In Progress",
-    grade: "Gen AI Specialization",
-    details: "Advanced hands-on program focusing on Data Science, Machine Learning, Deep Learning, Generative AI models, Large Language Models (LLMs), and Prompt Engineering."
+    degree: "B.Tech in Computer Science & Engineering",
+    institution: "LBS College of Engineering (KTU)",
+    location: "Kasaragod, Kerala",
+    period: "2022 – May 2026",
+    status: "Completed",
+    grade: "CGPA: 8.4 / 10",
+    featured: true,
+    icon: "GraduationCap",
+    details: "Coursework in AI, Machine Learning, Data Structures & Algorithms, OOP, DBMS, OS, and Computer Networks."
   },
   {
-    degree: "B.Tech in Computer Science & Engineering",
-    institution: "LBS College of Engineering",
-    location: "Kasaragod, Kerala",
-    period: "2022 – 2026",
-    status: "Expected 2026",
-    grade: "CGPA: 8.4 / 10",
-    details: "Specializing in Computer Science & Engineering with coursework in Data Structures, Algorithms, Machine Learning, Operating Systems, Database Management Systems, and Artificial Intelligence."
+    degree: "Advanced Program in Data Science (7-Month Intensive)",
+    institution: "Illinois Tech, NSDC & Entri Elevate",
+    location: "Kerala, India",
+    period: "2025 – Dec 2026",
+    status: "Completed",
+    grade: "7-Month Intensive",
+    featured: true,
+    icon: "Award",
+    details: "Intensive daily training covering Machine Learning, Deep Learning, Data Analysis, NLP, and Generative AI."
   },
   {
     degree: "Higher Secondary Education (HSE)",
@@ -250,91 +228,38 @@ export const educationData = [
     period: "2020 – 2022",
     status: "Completed",
     grade: "Science Stream",
-    details: "Focused on Physics, Chemistry, Mathematics, and Computer Science."
-  }
-];
-
-export const experienceData = [
-  {
-    role: "Data Science & Machine Learning Developer",
-    type: "Projects & Practical Research",
-    company: "Academic & Independent Engineering Projects",
-    location: "Kasargod, Kerala",
-    period: "2024 – Present",
-    description: "Architected and implemented end-to-end data science and machine learning applications targeting computer vision and predictive analytics.",
-    achievements: [
-      "Trained and tuned YOLO11 computer vision models for real-time edge hazard detection with 88.1% mAP.",
-      "Engineered machine learning pipelines utilizing Pandas, Scikit-learn, and Matplotlib for real-world salary regression.",
-      "Developed web dashboards combining Python ML backends (Flask) with modern responsive UI templates."
-    ]
+    featured: false,
+    details: "Physics, Chemistry, Mathematics, and Computer Science."
   }
 ];
 
 export const certificationsData = [
   {
-    title: "B.Tech in Computer Science & Engineering",
-    issuer: "LBS College of Engineering (KTU)",
-    year: "2022 – 2026",
-    grade: "CGPA: 8.4 / 10",
-    status: "Official Academic Degree",
-    featured: true,
-    icon: "GraduationCap",
-    verifiedLabel: "Verified Engineering Degree Credential",
-    skills: ["Computer Science", "Machine Learning", "Data Structures & Algorithms", "Artificial Intelligence", "Database Systems"],
-    verificationUrl: null,
-    details: "Bachelor of Technology Degree in Computer Science & Engineering with an overall academic CGPA of 8.4 / 10."
-  },
-  {
-    title: "Advanced Program in Data Science (7-Month Intensive)",
-    issuer: "Illinois Tech, National Skill Development Corporation & Entri Software Pvt Ltd",
-    year: "Dec 2026",
-    grade: "7-Month Intensive",
-    status: "Intensive Professional Program",
-    featured: true,
-    icon: "Award",
-    verifiedLabel: "Verified Intensive Data Science Credential",
-    skills: ["Machine Learning", "Deep Learning", "Data Analysis", "NLP"],
-    verificationUrl: null,
-    details: "Intensive daily training program focusing on Machine Learning, Deep Learning, Data Analysis, and NLP."
-  },
-  {
     title: "Python Django Full Stack",
-    issuer: "Linnk Academy India & ASAP (Govt. of Kerala)",
-    year: "Sept 2025 – Feb 2026",
-    grade: "Reg No: 2025/PYTH/145",
-    status: "Government Authorized Certification",
-    skills: ["Python", "Django", "MySQL", "JavaScript", "HTML5", "CSS", "Bootstrap"],
-    verificationUrl: null,
-    details: "Comprehensive full stack web development certification conducted jointly by Linnk Academy India and ASAP - Government of Kerala."
-  },
-  {
-    title: "Python for Data Science",
-    issuer: "IBM",
-    year: "April 2023",
-    grade: "IBM Professional Credential",
-    status: "Verified Professional Certification",
-    skills: ["Python", "Data Science", "Data Analysis", "Pandas", "NumPy"],
-    verificationUrl: null,
-    details: "Professional recognition for commitment to excellence and proficiency in Python programming for Data Science applications."
+    issuer: "Linnk Academy India & ASAP Kerala",
+    year: "Feb 2026",
+    credential: "Reg: 2025/PYTH/145",
+    verificationUrl: null
   },
   {
     title: "Power BI Course Certification",
     issuer: "Entri Elevate",
     year: "July 2026",
-    grade: "ID: VWZWIRV-IHSAF",
-    status: "Verified Completion",
-    skills: ["Power BI", "DAX", "Data Analytics", "Interactive Dashboards", "Business Intelligence"],
-    verificationUrl: null,
-    details: "Certified in building enterprise Power BI reports, data modeling, DAX measures, and dynamic business dashboards."
+    credential: "ID: VWZWIRV-IHSAF",
+    verificationUrl: null
   },
   {
     title: "NPTEL Online Certification",
-    issuer: "NPTEL (IIT / Ministry of Education)",
+    issuer: "NPTEL (IIT / MoE)",
     year: "2024",
-    grade: "NPTEL National Certification",
-    status: "National Academic Credential",
-    skills: ["Computer Science", "Algorithms", "Data Structures", "Software Engineering"],
-    verificationUrl: null,
-    details: "National Programme on Technology Enhanced Learning (NPTEL) course certification offered by premier Indian Institutes of Technology (IITs)."
+    credential: "National Credential",
+    verificationUrl: null
+  },
+  {
+    title: "Python for Data Science",
+    issuer: "IBM",
+    year: "Apr 2023",
+    credential: "IBM Credential",
+    verificationUrl: null
   }
 ];

@@ -5,10 +5,7 @@ import MarqueeTicker from './components/MarqueeTicker';
 import About from './components/sections/About';
 import Skills from './components/sections/Skills';
 import Projects from './components/sections/Projects';
-import Experience from './components/sections/Experience';
 import Education from './components/sections/Education';
-import Certifications from './components/sections/Certifications';
-import ResumeBanner from './components/sections/ResumeBanner';
 import Contact from './components/sections/Contact';
 import Footer from './components/Footer';
 
@@ -16,26 +13,24 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
-    const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'education', 'certifications', 'contact'];
-    
-    const handleScroll = () => {
-      const scrollPosition = window.scrollY + 200;
+    const sections = ['hero', 'about', 'skills', 'projects', 'education', 'contact'];
 
+    const handleScroll = () => {
+      let current = 'hero';
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
         if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
+          const rect = element.getBoundingClientRect();
+          if (rect.top <= 160) {
+            current = sectionId;
           }
         }
       }
+      setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -49,7 +44,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
 
     const revealElements = document.querySelectorAll('.reveal-on-scroll');
@@ -60,25 +55,18 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 selection:bg-slate-900 selection:text-white relative">
-      
-      {/* Top Navbar */}
       <Navbar activeSection={activeSection} />
 
-      {/* Main Sections */}
       <main>
         <Hero />
         <MarqueeTicker />
         <div className="reveal-on-scroll"><About /></div>
         <div className="reveal-on-scroll"><Skills /></div>
         <div className="reveal-on-scroll"><Projects /></div>
-        <div className="reveal-on-scroll"><Experience /></div>
         <div className="reveal-on-scroll"><Education /></div>
-        <div className="reveal-on-scroll"><Certifications /></div>
-        <div className="reveal-on-scroll"><ResumeBanner /></div>
         <div className="reveal-on-scroll"><Contact /></div>
       </main>
 
-      {/* Footer */}
       <Footer />
     </div>
   );

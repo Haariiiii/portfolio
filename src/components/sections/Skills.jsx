@@ -19,68 +19,41 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="py-12 md:py-16 relative bg-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Section Header */}
-        <div className="flex flex-col items-center text-center mb-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-xs font-mono font-bold mb-2 uppercase tracking-wider shadow-sm">
-            <BrainCircuit className="w-3.5 h-3.5" />
-            <span>TECHNICAL PROFICIENCY</span>
+    <section id="skills" className="py-8 md:py-10 relative bg-white border-t border-slate-200">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center mb-6">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-100 border border-slate-200 text-slate-700 text-[11px] font-mono font-bold mb-1.5 uppercase tracking-wider shadow-xs">
+            <BrainCircuit className="w-3 h-3" />
+            <span>TECH STACK</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-900 tracking-tight">
-            Skills & <span className="text-slate-500">Stack</span>
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">
+            Skills & <span className="text-slate-500">Tools</span>
           </h2>
-          <div className="w-10 h-1 bg-slate-900 rounded-full mt-3"></div>
         </div>
 
-        {/* Compact Skill Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {skillCategories.map((category, idx) => (
-            <div
-              key={idx}
-              className="minimal-card p-5 flex flex-col justify-between group bg-slate-50 border border-slate-200"
-            >
-              <div>
-                {/* Category Header */}
-                <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-200">
-                  <div className="flex items-center gap-2.5">
-                    <div className="p-2 rounded-xl bg-white border border-slate-200 shadow-sm">
-                      {getCategoryIcon(category.icon)}
-                    </div>
-                    <div>
-                      <h3 className="text-base font-bold text-slate-900">
-                        {category.name}
-                      </h3>
-                      <span className="text-[10px] font-mono text-slate-500">{category.skills.length} core tools</span>
-                    </div>
-                  </div>
-
-                  <span className="text-xs font-mono font-bold text-slate-400">0{idx + 1}</span>
+            <div key={idx} className="minimal-card p-4 sm:p-5 bg-slate-50 border border-slate-200">
+              <div className="flex items-center gap-2.5 mb-3 pb-2.5 border-b border-slate-200">
+                <div className="p-1.5 rounded-lg bg-white border border-slate-200 shadow-xs">
+                  {getCategoryIcon(category.icon)}
                 </div>
-
-                {/* Skill Badges */}
-                <div className="flex flex-wrap gap-1.5">
-                  {category.skills.map((skill, sIdx) => (
-                    <div
-                      key={sIdx}
-                      className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slate-800 flex items-center gap-1.5 shadow-sm"
-                    >
-                      <span className="w-1.5 h-1.5 rounded-full bg-slate-900"></span>
-                      <span>{skill}</span>
-                    </div>
-                  ))}
-                </div>
+                <h3 className="text-sm font-bold text-slate-900">{category.name}</h3>
               </div>
 
-              <div className="mt-4 pt-2 flex items-center justify-between text-[10px] font-mono text-slate-500 border-t border-slate-200 font-bold">
-                <span>Domain Stack</span>
-                <span className="text-slate-900">Active</span>
+              <div className="flex flex-wrap gap-1.5">
+                {category.skills.map((skill, sIdx) => (
+                  <span
+                    key={sIdx}
+                    className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-[11px] font-bold text-slate-800 shadow-2xs"
+                  >
+                    {skill}
+                  </span>
+                ))}
               </div>
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

@@ -277,9 +277,25 @@ export const certificationsData = [
     year: "2022 – 2026",
     grade: "CGPA: 8.4 / 10",
     status: "Official Academic Degree",
+    featured: true,
+    icon: "GraduationCap",
+    verifiedLabel: "Verified Engineering Degree Credential",
     skills: ["Computer Science", "Machine Learning", "Data Structures & Algorithms", "Artificial Intelligence", "Database Systems"],
     verificationUrl: null,
     details: "Bachelor of Technology Degree in Computer Science & Engineering with an overall academic CGPA of 8.4 / 10."
+  },
+  {
+    title: "Advanced Program in Data Science (7-Month Intensive)",
+    issuer: "Illinois Tech, National Skill Development Corporation & Entri Software Pvt Ltd",
+    year: "Dec 2026",
+    grade: "7-Month Intensive",
+    status: "Intensive Professional Program",
+    featured: true,
+    icon: "Award",
+    verifiedLabel: "Verified Intensive Data Science Credential",
+    skills: ["Machine Learning", "Deep Learning", "Data Analysis", "NLP"],
+    verificationUrl: null,
+    details: "Intensive daily training program focusing on Machine Learning, Deep Learning, Data Analysis, and NLP."
   },
   {
     title: "Python Django Full Stack",

@@ -3,8 +3,8 @@ import { Award, ExternalLink, Calendar, CheckCircle2, GraduationCap } from 'luci
 import { certificationsData } from '../../data/portfolioData';
 
 export default function Certifications() {
-  const primaryCert = certificationsData[0];
-  const otherCerts = certificationsData.slice(1);
+  const primaryCerts = certificationsData.filter((c) => c.featured);
+  const otherCerts = certificationsData.filter((c) => !c.featured);
 
   return (
     <section id="certifications" className="py-12 md:py-16 relative bg-slate-50 border-t border-slate-200">
@@ -24,71 +24,77 @@ export default function Certifications() {
 
         <div className="space-y-6 max-w-5xl mx-auto">
           
-          {/* Primary Featured Academic Card (B.Tech Degree) */}
-          {primaryCert && (
-            <div className="minimal-card p-6 sm:p-8 flex flex-col justify-between group bg-white text-slate-900 shadow-md rounded-3xl border-2 border-slate-900 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-slate-100 rounded-bl-full -z-0 opacity-50"></div>
-              
-              <div className="relative z-10">
-                <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-2xl bg-slate-900 text-white shadow-sm">
-                      <GraduationCap className="w-6 h-6 text-white" />
+          {/* Primary Featured Credentials (B.Tech Degree & Advanced Program in Data Science) */}
+          {primaryCerts.map((cert, pIdx) => {
+            const Icon = cert.icon === 'GraduationCap' ? GraduationCap : Award;
+            return (
+              <div
+                key={pIdx}
+                className="minimal-card p-6 sm:p-8 flex flex-col justify-between group bg-white text-slate-900 shadow-md rounded-3xl border-2 border-slate-900 relative overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-32 h-32 bg-slate-100 rounded-bl-full -z-0 opacity-50"></div>
+                
+                <div className="relative z-10">
+                  <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="p-3 rounded-2xl bg-slate-900 text-white shadow-sm">
+                        <Icon className="w-6 h-6 text-white" />
+                      </div>
+                      <div>
+                        <span className="text-xs font-mono text-slate-600 font-bold block uppercase tracking-wider">
+                          {cert.status}
+                        </span>
+                        <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+                          {cert.title}
+                        </h3>
+                      </div>
                     </div>
-                    <div>
-                      <span className="text-xs font-mono text-slate-600 font-bold block uppercase tracking-wider">
-                        {primaryCert.status}
+
+                    <div className="flex flex-wrap items-center gap-2">
+                      {cert.grade && (
+                        <span className="px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-mono font-extrabold shadow-sm">
+                          {cert.grade}
+                        </span>
+                      )}
+                      <span className="text-xs font-mono text-slate-800 flex items-center gap-1 font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-300">
+                        <Calendar className="w-3.5 h-3.5 text-slate-700" />
+                        {cert.year}
                       </span>
-                      <h3 className="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
-                        {primaryCert.title}
-                      </h3>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2">
-                    {primaryCert.grade && (
-                      <span className="px-3.5 py-1 rounded-full bg-emerald-600 text-white text-xs font-mono font-extrabold shadow-sm">
-                        {primaryCert.grade}
-                      </span>
-                    )}
-                    <span className="text-xs font-mono text-slate-800 flex items-center gap-1 font-bold px-3 py-1 rounded-full bg-slate-100 border border-slate-300">
-                      <Calendar className="w-3.5 h-3.5 text-slate-700" />
-                      {primaryCert.year}
+                  <div className="text-xs font-mono text-slate-900 font-extrabold mb-3">
+                    <span className="inline-block px-3 py-1 rounded bg-slate-100 border border-slate-300 text-slate-900">
+                      {cert.issuer}
                     </span>
+                  </div>
+
+                  <p className="text-slate-800 text-sm sm:text-base leading-relaxed mb-5 font-medium">
+                    {cert.details}
+                  </p>
+
+                  {/* Skill Badges */}
+                  <div className="flex flex-wrap gap-2 mb-2">
+                    {cert.skills.map((sk, sIdx) => (
+                      <span
+                        key={sIdx}
+                        className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-mono text-slate-900 font-bold shadow-2xs"
+                      >
+                        {sk}
+                      </span>
+                    ))}
                   </div>
                 </div>
 
-                <div className="text-xs font-mono text-slate-900 font-extrabold mb-3">
-                  <span className="px-3 py-1 rounded bg-slate-100 border border-slate-300 text-slate-900">
-                    {primaryCert.issuer}
+                <div className="pt-4 mt-4 border-t border-slate-200 flex items-center justify-between relative z-10">
+                  <span className="text-xs font-mono text-emerald-700 flex items-center gap-1.5 font-extrabold">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                    {cert.verifiedLabel || 'Verified Primary Credential'}
                   </span>
                 </div>
-
-                <p className="text-slate-800 text-sm sm:text-base leading-relaxed mb-5 font-medium">
-                  {primaryCert.details}
-                </p>
-
-                {/* Skill Badges */}
-                <div className="flex flex-wrap gap-2 mb-2">
-                  {primaryCert.skills.map((sk, sIdx) => (
-                    <span
-                      key={sIdx}
-                      className="px-3 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-mono text-slate-900 font-bold shadow-2xs"
-                    >
-                      {sk}
-                    </span>
-                  ))}
-                </div>
               </div>
-
-              <div className="pt-4 mt-4 border-t border-slate-200 flex items-center justify-between relative z-10">
-                <span className="text-xs font-mono text-emerald-700 flex items-center gap-1.5 font-extrabold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                  Verified Engineering Degree Credential
-                </span>
-              </div>
-            </div>
-          )}
+            );
+          })}
 
           {/* 4 Professional Certifications Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
